@@ -1,0 +1,12 @@
+import 'package:reminiss/core/usecases/usecases.dart';
+import 'package:reminiss/core/utils/typedef.dart';
+import 'package:reminiss/src/auth/domain/entities/local_user.dart';
+import 'package:reminiss/src/auth/domain/repos/auth_repo.dart';
+
+class GetUserCachedData extends UseCaseWithoutParams<LocalUser>{
+  GetUserCachedData(this._repo);
+
+  final AuthRepo _repo;
+  @override
+  RFuture<LocalUser> call() => _repo.getUserCachedData();
+}
